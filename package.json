@@ -1,0 +1,12 @@
+{
+  "name": "haiku-webbook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "npx serve .",
+    "csv": "node scripts/csv-to-json.mjs",
+    "build:pdf-html": "node scripts/build-pdf-html.mjs",
+    "build:pdf": "node scripts/build-pdf-html.mjs && npx @vivliostyle/cli build book.html -o assets/haiku-book.pdf"
+  }
+}

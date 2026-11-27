@@ -1,0 +1,10 @@
+# PDF生成時の一時ファイル
+book.html
+pdf/book.html
+
+# ローカル環境・OS固有のファイル
+node_modules/
+.DS_Store
+
+# 元CSVを公開リポジトリに含めたくない場合（必要に応じて）
+data/*.csv

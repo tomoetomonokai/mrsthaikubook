@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>メルスト俳諧集 − 五七五と鈴のしらべ − WebBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-title" id="topbarTitle">俳句集</div>
+      <div class="topbar-actions">
+        <button class="text-btn" id="tocBtn" type="button">目次</button>
+        <a class="text-btn" href="./assets/haiku-book.pdf" id="pdfBtn" download>PDFダウンロード</a>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="book-wrapper" id="bookWrapper">
+        <div class="spread-base">
+          <div class="slot slot-left" id="slotLeft"></div>
+          <div class="slot slot-right slot-secondary" id="slotRight"></div>
+        </div>
+        <div class="hit-zone hit-left" id="hitLeft" title="次のページへ"></div>
+        <div class="hit-zone hit-right" id="hitRight" title="前のページへ"></div>
+      </div>
+      <div class="error-banner" id="errorBanner" hidden></div>
+    </main>
+
+    <footer class="bottombar">
+      <button class="nav-btn" id="nextBtn" type="button">← 次頁</button>
+      <div class="page-indicator" id="pageIndicator">読み込み中…</div>
+      <button class="nav-btn" id="prevBtn" type="button">前頁 →</button>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="tocModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>目次・ページ移動</span>
+        <button class="text-btn" id="closeTocBtn" type="button">閉じる</button>
+      </div>
+      <div class="toc-tools">
+        <input type="search" id="tocSearch" class="toc-input" placeholder="句や作者名で絞り込み…" />
+        <form id="jumpForm" class="jump-form">
+          <input type="number" id="jumpInput" class="jump-input" min="1" placeholder="頁" />
+          <button type="submit" class="nav-btn">移動</button>
+        </form>
+      </div>
+      <ul class="toc-list" id="tocList"></ul>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
